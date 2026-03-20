@@ -1,0 +1,143 @@
+:root {
+  --primary-color: #8B0000; /* Vermelho Escuro */
+  --white: #fff;
+  --bg-body: #111;
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-body);
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* Formas geométricas de fundo */
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(5px);
+}
+
+.circle-1 {
+  height: 200px;
+  width: 200px;
+  top: 15%;
+  left: 25%;
+  background: var(--primary-color);
+}
+
+.circle-2 {
+  height: 150px;
+  width: 150px;
+  bottom: 15%;
+  right: 25%;
+  background: #550000; /* Tom mais escuro de vermelho */
+}
+
+/* O Cartão Glassmorphism */
+.card {
+  position: relative;
+  width: 350px;
+  padding: 30px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px); /* Efeito de desfoque */
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  z-index: 1;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  text-align: center;
+  color: var(--white);
+}
+
+.card .image {
+  height: 120px;
+  width: 120px;
+  margin: 0 auto 20px;
+  padding: 3px;
+  background: var(--primary-color);
+  border-radius: 50%;
+}
+
+.card .image img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--glass-border);
+}
+
+.name-profession {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.name {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.profession {
+  font-size: 15px;
+  font-weight: 400;
+  color: #ccc;
+}
+
+.rating {
+  margin-bottom: 25px;
+  color: var(--primary-color);
+}
+
+.btns {
+  display: flex;
+  justify-content: space-between;
+}
+
+.btns button {
+  padding: 8px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  background: var(--glass-bg);
+  color: var(--white);
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.btns .hire-me {
+  background: var(--primary-color);
+  border: none;
+}
+
+.btns button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* Responsividade */
+@media screen and (max-width: 400px) {
+  .card { width: 300px; }
+  .circle { display: none; }
+}
